@@ -9,6 +9,7 @@ import CustomCursor from "@/components/CustomCursor";
 import BackToTop from "@/components/BackToTop";
 import Divider from "@/components/Divider";
 import Showcases from "@/components/Showcases";
+import CurvedCarousel from "@/components/CurvedCarousel";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Statistics from "@/components/Statistics";
@@ -38,6 +39,8 @@ export default function Home() {
         <Hero onReady={() => setLoaded(true)} onProgress={setProgress} />
 
         <Showcases />
+
+        <CurvedCarousel />
 
         <Divider label="The Meridian Standard" />
 

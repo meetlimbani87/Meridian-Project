@@ -18,35 +18,76 @@ export default function ArchitecturePage() {
       <CustomCursor />
       <Navbar />
 
-      <main className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-charcoal pt-44 md:pt-48 pb-24 text-white">
+      <main className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-charcoal pt-32 sm:pt-40 md:pt-44 pb-24 text-white">
         {/* Architectural Hero Header */}
-        <section className="mx-auto max-w-7xl px-6 lg:px-10 mb-16">
-          <div className="flex flex-col items-start space-y-6 max-w-3xl">
-            <div className="flex items-center gap-3 rounded-full border border-brass-light/30 bg-brass-light/10 px-4 py-1.5 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-brass-light animate-pulse" />
-              <span className="eyebrow text-[0.7rem] text-brass-light tracking-widest">
-                Architectural Masterclass & Blueprint X-Ray
-              </span>
-            </div>
-
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] text-white">
+        <section className="mx-auto max-w-7xl px-6 lg:px-10 mb-10 sm:mb-16">
+          <div className="flex flex-col items-start space-y-4 sm:space-y-6 max-w-3xl">
+            <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">
+              Architectural Blueprint Gallery
+            </span>
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-light leading-snug sm:leading-[1.08] text-white">
               Precision Architecture, <br />
               <span className="italic font-normal text-brass-light">Mastercrafted.</span>
             </h1>
 
-            <p className="eyebrow text-base text-white/70 leading-relaxed max-w-2xl font-light">
-              Explore the structural geometry, thermal envelope design, and raw engineering blueprints behind Meridian’s landmark luxury residences.
+            <p className="eyebrow text-sm sm:text-base text-white/70 leading-relaxed max-w-2xl font-light">
+              Explore the structural geometry, thermal envelope design, and raw engineering blueprints behind Meridian’s landmark luxury residences. Hover your cursor over any architecture blueprint to inspect the photorealistic render in real-time.
             </p>
           </div>
         </section>
 
-        {/* Interactive 16:9 Blueprint X-Ray Reveal Section */}
-        <section className="mx-auto max-w-[1450px] px-4 lg:px-8 mb-24">
+        {/* Interactive Blueprint Reveal Gallery — Block 1: Restored Original Meridian Grand Residence */}
+        <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+          <div className="mb-4 px-2">
+            <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 01</span>
+          </div>
           <BlueprintReveal
             renderSrc="/architecture/villa-blueprint.png"
             blueprintSrc="/architecture/villa-render.png"
             title="Meridian Grand Residence — Front Elevation"
-            subtitle="Hover your cursor over the 16:9 frame to inspect the underlying photorealistic render in real-time."
+            subtitle="Hover your cursor over the architecture blueprint to inspect the photorealistic render in real-time."
+            lensRadius={270}
+          />
+        </section>
+
+        {/* Interactive Blueprint Reveal Gallery — Block 2: Curvilinear Horizon Residence */}
+        <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+          <div className="mb-4 px-2">
+            <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 02</span>
+          </div>
+          <BlueprintReveal
+            renderSrc="/architecture/residence-a-blueprint.png"
+            blueprintSrc="/architecture/residence-a-render.jpg"
+            title="Meridian Curved Horizon Residence — Elevation & Basement Detail"
+            subtitle="Interactive inspection of 5-story luxury residential engineering with subterranean car vault."
+            lensRadius={270}
+          />
+        </section>
+
+        {/* Interactive Blueprint Reveal Gallery — Block 3: Modern Atrium Estate */}
+        <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+          <div className="mb-4 px-2">
+            <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 03</span>
+          </div>
+          <BlueprintReveal
+            renderSrc="/architecture/residence-b-blueprint.png"
+            blueprintSrc="/architecture/residence-b-render.jpg"
+            title="Meridian Atrium Residence — Glass Core Elevation"
+            subtitle="Interactive X-ray inspection of double-height curtain glass atrium, cantilever balconies, and basement parking."
+            lensRadius={270}
+          />
+        </section>
+
+        {/* Interactive Blueprint Reveal Gallery — Block 4: Botanical Pavilion */}
+        <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+          <div className="mb-4 px-2">
+            <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 04</span>
+          </div>
+          <BlueprintReveal
+            renderSrc="/projects/showcase-garden.jpg"
+            blueprintSrc="/projects/villa-solstice.jpg"
+            title="Botanical Pavilion & Poolside Terrace Integration"
+            subtitle="Biophilic architectural inspection connecting outdoor living spaces directly to primary living suites."
             lensRadius={270}
           />
         </section>
@@ -54,16 +95,16 @@ export default function ArchitecturePage() {
         <Divider label="Engineering & Material Specifications" />
 
         {/* Detailed Architectural Specifications Grid */}
-        <section className="mx-auto max-w-7xl px-6 lg:px-10 my-24">
-          <div className="mb-14 text-center max-w-2xl mx-auto">
+        <section className="mx-auto max-w-7xl px-6 lg:px-10 my-16 sm:my-24">
+          <div className="mb-10 sm:mb-14 text-center max-w-2xl mx-auto">
             <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">System Breakdown</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-light text-white mt-3">
+            <h2 className="font-display text-2xl sm:text-4xl font-light text-white mt-3">
               Architectural Systems & Integrity
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-6 sm:p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
               <div className="eyebrow text-2xl font-light text-brass-light mb-4">01</div>
               <h3 className="font-display text-xl font-light text-white mb-3">Structural Frame</h3>
               <p className="eyebrow text-xs text-white/70 leading-relaxed">
@@ -71,7 +112,7 @@ export default function ArchitecturePage() {
               </p>
             </div>
 
-            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
+            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-6 sm:p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
               <div className="eyebrow text-2xl font-light text-brass-light mb-4">02</div>
               <h3 className="font-display text-xl font-light text-white mb-3">Curtain Envelope</h3>
               <p className="eyebrow text-xs text-white/70 leading-relaxed">
@@ -79,7 +120,7 @@ export default function ArchitecturePage() {
               </p>
             </div>
 
-            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
+            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-6 sm:p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
               <div className="eyebrow text-2xl font-light text-brass-light mb-4">03</div>
               <h3 className="font-display text-xl font-light text-white mb-3">Spatial Atrium</h3>
               <p className="eyebrow text-xs text-white/70 leading-relaxed">
@@ -87,7 +128,7 @@ export default function ArchitecturePage() {
               </p>
             </div>
 
-            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
+            <div className="group rounded-2xl bg-charcoal-light/40 border border-white/10 p-6 sm:p-8 backdrop-blur-md transition-all duration-500 hover:border-brass-light/40 hover:-translate-y-1">
               <div className="eyebrow text-2xl font-light text-brass-light mb-4">04</div>
               <h3 className="font-display text-xl font-light text-white mb-3">Material Craft</h3>
               <p className="eyebrow text-xs text-white/70 leading-relaxed">
@@ -98,23 +139,23 @@ export default function ArchitecturePage() {
         </section>
 
         {/* Back Link & CTA Bar */}
-        <section className="mx-auto max-w-7xl px-6 lg:px-10 mt-20">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl bg-gradient-to-r from-brass-dark/30 via-charcoal-light/60 to-charcoal-light/30 border border-brass-light/30 p-8 backdrop-blur-lg">
+        <section className="mx-auto max-w-7xl px-6 lg:px-10 mt-16 sm:mt-20">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-2xl bg-gradient-to-r from-brass-dark/30 via-charcoal-light/60 to-charcoal-light/30 border border-brass-light/30 p-6 sm:p-8 backdrop-blur-lg">
             <div>
-              <h3 className="font-display text-2xl font-light text-white">Interested in Custom Architectural Designs?</h3>
+              <h3 className="font-display text-xl sm:text-2xl font-light text-white">Interested in Custom Architectural Designs?</h3>
               <p className="eyebrow text-xs text-white/70 mt-1">Book a private blueprint consultation with our lead architectural engineers.</p>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
               <Link
                 href="/#cta"
-                className="rounded-full bg-brass-light px-7 py-3 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition-all hover:bg-white hover:scale-105"
+                className="rounded-full bg-brass-light px-7 py-3 text-center text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition-all hover:bg-white hover:scale-105"
               >
                 Book Consultation
               </Link>
               <Link
                 href="/"
-                className="rounded-full border border-white/30 px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-white transition-all hover:border-brass-light hover:text-brass-light"
+                className="rounded-full border border-white/30 px-6 py-3 text-center text-xs font-medium uppercase tracking-[0.14em] text-white transition-all hover:border-brass-light hover:text-brass-light"
               >
                 Back to Home
               </Link>

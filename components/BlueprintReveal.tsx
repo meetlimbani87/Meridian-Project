@@ -26,7 +26,7 @@ export default function BlueprintReveal({
   const [isHovered, setIsHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
-  // Click/Tap Toggle State: "xray" (Interactive Spotlight / Mobile Golden Slider) vs "clicked" (100% Full Building Photo Render)
+  // Click/Tap Toggle State: "xray" (Interactive Blueprint + Photo Render Spotlight) vs "clicked" (100% Full Photo Render)
   const [viewMode, setViewMode] = useState<"xray" | "clicked">("xray");
 
   // Mobile Golden Scanner Line state (starts off-screen left)
@@ -100,6 +100,7 @@ export default function BlueprintReveal({
 
   // Handle Click / Tap to Toggle between X-Ray Animation Mode and Full Building Photo Render
   function handleContainerClick() {
+    setIsTouchDragging(false);
     setViewMode((prev) => (prev === "xray" ? "clicked" : "xray"));
   }
 
@@ -138,20 +139,19 @@ export default function BlueprintReveal({
   }
 
   // Mobile Touch Handlers
-  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+  function handleTouchStart() {
+    if (!isMobile) return;
+  }
+
+  function handleTouchMove(e: React.TouchEvent<HTMLDivElement>) {
     if (!isMobile) return;
     setIsTouchDragging(true);
     updateTouchPos(e);
   }
 
-  function handleTouchMove(e: React.TouchEvent<HTMLDivElement>) {
-    if (!isMobile) return;
-    updateTouchPos(e);
-  }
-
   function handleTouchEnd() {
     if (!isMobile) return;
-    setTimeout(() => setIsTouchDragging(false), 1200);
+    setTimeout(() => setIsTouchDragging(false), 500);
   }
 
   function updateTouchPos(e: React.TouchEvent<HTMLDivElement>) {
@@ -163,7 +163,7 @@ export default function BlueprintReveal({
     setMobileScanPercent(percent);
   }
 
-  // Compute exact styles for Overlay Layer (villa-render.png - Actual Building Photo Render)
+  // Compute exact styles for Top Overlay Photo Render Layer (villa-render.png)
   const isClickedFullRender = viewMode === "clicked";
 
   const overlayMask = isClickedFullRender
@@ -202,11 +202,11 @@ export default function BlueprintReveal({
         onTouchEnd={handleTouchEnd}
         className="group relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-charcoal shadow-2xl select-none cursor-pointer"
       >
-        {/* Base Layer: Photorealistic Villa Photo Render (villa-render.png - Always visible underneath) */}
+        {/* Base Layer: Blue Architectural Blueprint Wireframe (villa-blueprint.png - Always visible underneath) */}
         <div className="absolute inset-0 h-full w-full">
           <Image
             src={renderSrc}
-            alt={`${title} Photo Render`}
+            alt={`${title} Blueprint Base`}
             fill
             sizes="(max-width: 1600px) 100vw, 1600px"
             priority
@@ -214,9 +214,9 @@ export default function BlueprintReveal({
           />
         </div>
 
-        {/* Top Overlay Layer: Architectural Blueprint Wireframe (villa-blueprint.png - Revealed inside X-Ray spotlight/scanner) */}
+        {/* Top Overlay Layer: Photorealistic Villa Photo Render (villa-render.png - Revealed inside X-Ray spotlight/scanner or 100% on click) */}
         <div
-          className="absolute inset-0 h-full w-full pointer-events-none transition-opacity duration-300"
+          className="absolute inset-0 h-full w-full pointer-events-none transition-opacity duration-200"
           style={{
             WebkitMaskImage: overlayMask,
             maskImage: overlayMask,
@@ -226,7 +226,7 @@ export default function BlueprintReveal({
         >
           <Image
             src={blueprintSrc}
-            alt={`${title} Blueprint Wireframe`}
+            alt={`${title} Villa Photo Render`}
             fill
             sizes="(max-width: 1600px) 100vw, 1600px"
             priority
@@ -247,12 +247,8 @@ export default function BlueprintReveal({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
         <div>
           <h3 className="font-display text-xl font-light text-white">{title}</h3>
-          <p className="eyebrow mt-1 text-white/60">{subtitle}</p>
-        </div>
-        <div className="flex items-center gap-4 text-xs text-white/50">
-          <span>Aspect Ratio: 16:9</span>
-          <span>•</span>
-          <span>Scale: 1:1 Pixel Aligned</span>
+          <p className="eyebrow mt-1 text-white/60 hidden md:block">{subtitle}</p>
+          <p className="eyebrow mt-1 text-white/60 md:hidden">Tap the blueprint to reveal the photorealistic render in full detail.</p>
         </div>
       </div>
     </div>
