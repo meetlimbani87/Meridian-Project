@@ -36,58 +36,72 @@ export default function ArchitecturePage() {
           </div>
         </section>
 
-        {/* Interactive Blueprint Reveal Gallery — Block 1: Restored Original Meridian Grand Residence */}
+        {/* Interactive Blueprint Reveal Gallery — Block 01: Meridian Grand Villa */}
         <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
           <div className="mb-4 px-2">
             <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 01</span>
           </div>
           <BlueprintReveal
-            renderSrc="/architecture/villa-blueprint.png"
-            blueprintSrc="/architecture/villa-render.png"
+            renderSrc="/architecture/meridian-grand-villa/blueprint.png"
+            blueprintSrc="/architecture/meridian-grand-villa/render.png"
             title="Meridian Grand Residence — Front Elevation"
             subtitle="Hover your cursor over the architecture blueprint to inspect the photorealistic render in real-time."
             lensRadius={270}
           />
         </section>
 
-        {/* Interactive Blueprint Reveal Gallery — Block 2: Curvilinear Horizon Residence */}
+        {/* Interactive Blueprint Reveal Gallery — Block 02: Serenity Heights Residential Complex */}
         <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
           <div className="mb-4 px-2">
             <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 02</span>
           </div>
           <BlueprintReveal
-            renderSrc="/architecture/residence-a-blueprint.png"
-            blueprintSrc="/architecture/residence-a-render.jpg"
-            title="Meridian Curved Horizon Residence — Elevation & Basement Detail"
-            subtitle="Interactive inspection of 5-story luxury residential engineering with subterranean car vault."
+            renderSrc="/architecture/serenity-heights/blueprint.png"
+            blueprintSrc="/architecture/serenity-heights/render.png"
+            title="Serenity Heights Residential Complex — Master Site Plan (G + 20)"
+            subtitle="Interactive CAD isometric master plan reveal featuring 7 residential towers, central clubhouse, and infinity pool."
             lensRadius={270}
           />
         </section>
 
-        {/* Interactive Blueprint Reveal Gallery — Block 3: Modern Atrium Estate */}
+        {/* Interactive Blueprint Reveal Gallery — Block 03: Residential Flat Complex */}
         <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
           <div className="mb-4 px-2">
             <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 03</span>
           </div>
           <BlueprintReveal
-            renderSrc="/architecture/residence-b-blueprint.png"
-            blueprintSrc="/architecture/residence-b-render.jpg"
-            title="Meridian Atrium Residence — Glass Core Elevation"
-            subtitle="Interactive X-ray inspection of double-height curtain glass atrium, cantilever balconies, and basement parking."
+            renderSrc="/architecture/residential-complex/blueprint.jpg"
+            blueprintSrc="/architecture/residential-complex/render.jpg"
+            title="Residential Flat Complex — 8-Tower Master Site Plan"
+            subtitle="Isometric site plan inspection detailing 640 luxury units, G+18 tower setbacks, jogging track, and multi-sports court."
             lensRadius={270}
           />
         </section>
 
-        {/* Interactive Blueprint Reveal Gallery — Block 4: Botanical Pavilion */}
+        {/* Interactive Blueprint Reveal Gallery — Block 04: Meridian Curved Horizon Residence */}
         <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
           <div className="mb-4 px-2">
             <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 04</span>
           </div>
           <BlueprintReveal
-            renderSrc="/projects/showcase-garden.jpg"
-            blueprintSrc="/projects/villa-solstice.jpg"
-            title="Botanical Pavilion & Poolside Terrace Integration"
-            subtitle="Biophilic architectural inspection connecting outdoor living spaces directly to primary living suites."
+            renderSrc="/architecture/residence-a/blueprint.png"
+            blueprintSrc="/architecture/residence-a/render.png"
+            title="Meridian Curved Horizon Residence — Front Elevation & Car Vault"
+            subtitle="Interactive inspection of 5-story luxury residential engineering with subterranean parking vault."
+            lensRadius={270}
+          />
+        </section>
+
+        {/* Interactive Blueprint Reveal Gallery — Block 05: Meridian Atrium Residence */}
+        <section className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+          <div className="mb-4 px-2">
+            <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">Blueprint 05</span>
+          </div>
+          <BlueprintReveal
+            renderSrc="/architecture/residence-b/blueprint.png"
+            blueprintSrc="/architecture/residence-b/render.png"
+            title="Meridian Atrium Residence — Glass Core Elevation"
+            subtitle="Interactive X-ray inspection of double-height curtain glass atrium and cantilever balconies."
             lensRadius={270}
           />
         </section>

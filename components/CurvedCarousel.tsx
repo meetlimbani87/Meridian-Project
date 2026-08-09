@@ -63,12 +63,12 @@ export default function CurvedCarousel() {
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  // Auto-play interval: 3.8s
+  // Auto-play interval: advances every 4 seconds
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % SLIDES.length);
-    }, 3800);
+    }, 4000);
     return () => clearInterval(timer);
   }, [isPaused]);
 
@@ -96,18 +96,18 @@ export default function CurvedCarousel() {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#16130F] py-14 md:py-20 select-none"
+      className="relative w-full overflow-hidden bg-[#16130F] pt-16 pb-24 md:pt-20 md:pb-28 select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       data-cursor-theme="dark"
     >
-      {/* Background Soft Gold Ambient Glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brass-light/5 blur-[160px]" />
+      {/* Background Soft Ambient Glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brass-light/5 blur-[160px]" />
 
       {/* Section Header */}
-      <div className="mx-auto max-w-7xl px-6 lg:px-10 mb-8 md:mb-10 text-center">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10 mb-10 text-center">
         <span className="eyebrow text-brass-light text-xs tracking-widest uppercase">
           Curated Portfolio Arc
         </span>
@@ -116,8 +116,8 @@ export default function CurvedCarousel() {
         </h2>
       </div>
 
-      {/* Flawless 3D Coverflow Stage (Proportional 4:3 Aspect Ratio Cards) */}
-      <div className="relative mx-auto flex h-[320px] sm:h-[400px] md:h-[470px] w-full max-w-[1400px] items-center justify-center perspective-[1200px] px-4">
+      {/* Clean Showcase Stage Container */}
+      <div className="relative mx-auto flex h-[340px] sm:h-[420px] md:h-[480px] w-full max-w-[1400px] items-center justify-center overflow-hidden px-4">
         {SLIDES.map((slide, idx) => {
           const total = SLIDES.length;
           let diff = idx - activeIndex;
@@ -130,50 +130,12 @@ export default function CurvedCarousel() {
 
           const isActive = diff === 0;
 
-          // Compute 3D Coverflow Parameters based on relative offset 'diff'
-          let translateX = 0;
-          let scale = 1;
-          let rotateY = 0;
-          let opacity = 1;
-          let zIndex = 10;
-          let brightness = 1;
-
-          if (diff === 0) {
-            translateX = 0;
-            scale = 1.05;
-            rotateY = 0;
-            opacity = 1;
-            zIndex = 30;
-            brightness = 1;
-          } else if (diff === 1) {
-            translateX = 62; // 62% right shift
-            scale = 0.82;
-            rotateY = -22; // 22 deg 3D curve rotation
-            opacity = 0.65;
-            zIndex = 20;
-            brightness = 0.5;
-          } else if (diff === -1) {
-            translateX = -62; // 62% left shift
-            scale = 0.82;
-            rotateY = 22; // 22 deg 3D curve rotation
-            opacity = 0.65;
-            zIndex = 20;
-            brightness = 0.5;
-          } else if (diff === 2) {
-            translateX = 110;
-            scale = 0.65;
-            rotateY = -38;
-            opacity = 0.3;
-            zIndex = 10;
-            brightness = 0.3;
-          } else if (diff === -2) {
-            translateX = -110;
-            scale = 0.65;
-            rotateY = 38;
-            opacity = 0.3;
-            zIndex = 10;
-            brightness = 0.3;
-          }
+          // Smooth relative positioning
+          let translateX = diff * 75; // 75% spacing between cards
+          let scale = isActive ? 1 : 0.85;
+          let opacity = isActive ? 1 : Math.abs(diff) === 1 ? 0.45 : 0.15;
+          let brightness = isActive ? 1 : 0.5;
+          let zIndex = isActive ? 30 : 20 - Math.abs(diff);
 
           return (
             <motion.div
@@ -182,19 +144,16 @@ export default function CurvedCarousel() {
               animate={{
                 x: `${translateX}%`,
                 scale,
-                rotateY,
                 opacity,
               }}
               transition={{
-                type: "spring",
-                stiffness: 140,
-                damping: 20,
-                mass: 0.8,
+                duration: 0.8,
+                ease: easeExpo,
               }}
-              style={{ zIndex, transformStyle: "preserve-3d" }}
-              className={`absolute top-1/2 h-[250px] sm:h-[330px] md:h-[400px] w-[310px] sm:w-[410px] md:w-[500px] -translate-y-1/2 cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-500 will-change-transform ${
+              style={{ zIndex }}
+              className={`absolute h-full w-[82vw] sm:w-[480px] md:w-[580px] lg:w-[660px] cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-500 will-change-transform ${
                 isActive
-                  ? "border-brass-light/80 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(212,175,55,0.3)]"
+                  ? "border-brass-light/80 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_35px_rgba(212,175,55,0.25)]"
                   : "border-white/10 shadow-xl hover:border-white/30"
               }`}
             >
@@ -203,27 +162,27 @@ export default function CurvedCarousel() {
                 src={slide.image}
                 alt={slide.title}
                 animate={{ filter: `brightness(${brightness})` }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.8, ease: easeExpo }}
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
               />
 
-              {/* Title Caption Overlay (Fades in smoothly ONLY on the Active Center Card) */}
+              {/* In-Card Title Overlay (ONLY ON ACTIVE CARD) */}
               <AnimatePresence>
                 {isActive && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 5 }}
-                    transition={{ duration: 0.35, ease: easeExpo }}
-                    className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent p-6 flex flex-col justify-end pointer-events-none"
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.4, ease: easeExpo }}
+                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-6 sm:p-8 flex flex-col justify-end pointer-events-none"
                   >
-                    <span className="eyebrow text-[0.65rem] tracking-[0.2em] text-brass-light uppercase">
+                    <span className="eyebrow text-[0.68rem] tracking-[0.2em] text-brass-light uppercase">
                       0{activeIndex + 1} / 0{SLIDES.length} • {slide.location}
                     </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-light text-white mt-1">
+                    <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-light text-white mt-1">
                       {slide.title}
                     </h3>
-                    <p className="eyebrow text-xs text-white/70 mt-1 font-light line-clamp-1">
+                    <p className="eyebrow text-xs sm:text-sm text-white/70 mt-1 font-light line-clamp-1">
                       {slide.tag}
                     </p>
                   </motion.div>
@@ -234,9 +193,9 @@ export default function CurvedCarousel() {
         })}
       </div>
 
-      {/* Sleek Control Bar (Arrows + Gold Dots Indicator) */}
-      <div className="mx-auto mt-6 md:mt-8 flex items-center justify-center gap-5">
-        {/* Prev Arrow */}
+      {/* Control Bar (Arrows + Dots in a Completely Separate Block Below Stage) */}
+      <div className="mx-auto mt-10 md:mt-12 flex items-center justify-center gap-6">
+        {/* Previous Button */}
         <button
           type="button"
           onClick={handlePrev}
@@ -266,7 +225,7 @@ export default function CurvedCarousel() {
           ))}
         </div>
 
-        {/* Next Arrow */}
+        {/* Next Button */}
         <button
           type="button"
           onClick={handleNext}
