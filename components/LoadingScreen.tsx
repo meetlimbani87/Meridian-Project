@@ -61,7 +61,7 @@ export default function LoadingScreen({ progress, loaded }: LoadingScreenProps) 
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#16130F] text-white transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#16130F] text-white cursor-default transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isFadingOut ? "pointer-events-none opacity-0 scale-105" : "opacity-100 scale-100"
       }`}
       aria-hidden={isFadingOut}

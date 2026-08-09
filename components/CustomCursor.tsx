@@ -92,7 +92,7 @@ export default function CustomCursor() {
   const cursorColor = theme === "dark" ? "brass" : "charcoal";
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9000] hidden md:block">
+    <div className="pointer-events-none fixed inset-0 z-[100000] hidden md:block">
       <div
         ref={dotRef}
         className={`absolute left-0 top-0 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[opacity,background-color] duration-200 ${

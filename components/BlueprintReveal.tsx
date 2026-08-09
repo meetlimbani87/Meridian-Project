@@ -25,15 +25,15 @@ export default function BlueprintReveal({
   const [mousePos, setMousePos] = useState({ pxX: 0, pxY: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isInView, setIsInView] = useState(false);
 
   // Click/Tap Toggle State: "xray" (Interactive Blueprint + Photo Render Spotlight) vs "clicked" (100% Full Photo Render)
   const [viewMode, setViewMode] = useState<"xray" | "clicked">("xray");
 
   // Mobile Golden Scanner Line state (starts off-screen left)
   const [mobileScanPercent, setMobileScanPercent] = useState(-8);
-  const [isTouchDragging, setIsTouchDragging] = useState(false);
 
-  // Detect mobile viewports reliably so PC/desktop mouse devices always get the circular spotlight hover animation
+  // Detect mobile viewports reliably
   useEffect(() => {
     function checkMobile() {
       const isCoarse = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
@@ -45,9 +45,25 @@ export default function BlueprintReveal({
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // Intersection Observer: Only activate animation loop when user arrives at this specific component
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // PC Smooth lerp loop for floating cursor spotlight
   useEffect(() => {
-    if (isMobile) return;
+    if (isMobile || !isInView) return;
     let animId: number;
 
     function renderLoop() {
@@ -68,39 +84,36 @@ export default function BlueprintReveal({
 
     animId = requestAnimationFrame(renderLoop);
     return () => cancelAnimationFrame(animId);
-  }, [isMobile]);
+  }, [isMobile, isInView]);
 
-  // Mobile Continuous Back-and-Forth (Ping-Pong) Slow Luxury Golden Line Slider Sweep
+  // Mobile Automatic Golden Line Sweep: Starts ONLY when user scrolls down and arrives at this blueprint
   useEffect(() => {
-    if (!isMobile || viewMode !== "xray") return;
+    if (!isMobile || viewMode !== "xray" || !isInView) return;
     let animId: number;
     let currentPercent = -8;
     let direction = 1; // 1 = moving right, -1 = moving left
 
     function scanLoop() {
-      if (!isTouchDragging) {
-        currentPercent += direction * 0.14; // Ultra-slow smooth luxury sweep speed
+      currentPercent += direction * 0.16; // Ultra-smooth luxury sweep speed
 
-        if (direction === 1 && currentPercent >= 108) {
-          currentPercent = 108;
-          direction = -1; // Reverse direction to sweep back left
-        } else if (direction === -1 && currentPercent <= -8) {
-          currentPercent = -8;
-          direction = 1; // Reverse direction to sweep right
-        }
-
-        setMobileScanPercent(currentPercent);
+      if (direction === 1 && currentPercent >= 108) {
+        currentPercent = 108;
+        direction = -1; // Reverse direction to sweep back left
+      } else if (direction === -1 && currentPercent <= -8) {
+        currentPercent = -8;
+        direction = 1; // Reverse direction to sweep right
       }
+
+      setMobileScanPercent(currentPercent);
       animId = requestAnimationFrame(scanLoop);
     }
 
     animId = requestAnimationFrame(scanLoop);
     return () => cancelAnimationFrame(animId);
-  }, [isMobile, isTouchDragging, viewMode]);
+  }, [isMobile, viewMode, isInView]);
 
   // Handle Click / Tap to Toggle between X-Ray Animation Mode and Full Building Photo Render
   function handleContainerClick() {
-    setIsTouchDragging(false);
     setViewMode((prev) => (prev === "xray" ? "clicked" : "xray"));
   }
 
@@ -138,32 +151,7 @@ export default function BlueprintReveal({
     }
   }
 
-  // Mobile Touch Handlers
-  function handleTouchStart() {
-    if (!isMobile) return;
-  }
-
-  function handleTouchMove(e: React.TouchEvent<HTMLDivElement>) {
-    if (!isMobile) return;
-    setIsTouchDragging(true);
-    updateTouchPos(e);
-  }
-
-  function handleTouchEnd() {
-    if (!isMobile) return;
-    setTimeout(() => setIsTouchDragging(false), 500);
-  }
-
-  function updateTouchPos(e: React.TouchEvent<HTMLDivElement>) {
-    const container = containerRef.current;
-    if (!container || !e.touches[0]) return;
-    const rect = container.getBoundingClientRect();
-    const x = e.touches[0].clientX - rect.left;
-    const percent = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    setMobileScanPercent(percent);
-  }
-
-  // Compute exact styles for Top Overlay Photo Render Layer (villa-render.png)
+  // Compute exact styles for Top Overlay Photo Render Layer
   const isClickedFullRender = viewMode === "clicked";
 
   const overlayMask = isClickedFullRender
@@ -197,12 +185,9 @@ export default function BlueprintReveal({
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
         className="group relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-charcoal shadow-2xl select-none cursor-pointer"
       >
-        {/* Base Layer: Blue Architectural Blueprint Wireframe (villa-blueprint.png - Always visible underneath) */}
+        {/* Base Layer: Blue Architectural Blueprint Wireframe */}
         <div className="absolute inset-0 h-full w-full">
           <Image
             src={renderSrc}
@@ -214,7 +199,7 @@ export default function BlueprintReveal({
           />
         </div>
 
-        {/* Top Overlay Layer: Photorealistic Villa Photo Render (villa-render.png - Revealed inside X-Ray spotlight/scanner or 100% on click) */}
+        {/* Top Overlay Layer: Photorealistic Villa Photo Render */}
         <div
           className="absolute inset-0 h-full w-full pointer-events-none transition-opacity duration-200"
           style={{
@@ -234,7 +219,7 @@ export default function BlueprintReveal({
           />
         </div>
 
-        {/* Mobile Exclusive Clean Sleek Zero-Lag Vertical Golden Slider Line */}
+        {/* Mobile Exclusive Automatic Golden Sweep Line (Only active when user arrives in viewport) */}
         {isMobile && viewMode === "xray" && (
           <div
             className="absolute top-0 bottom-0 z-30 w-[2.5px] -translate-x-[1px] bg-brass-light shadow-[0_0_15px_rgba(212,175,55,0.9),0_0_30px_rgba(212,175,55,0.6)] pointer-events-none"

@@ -11,20 +11,27 @@ if (typeof window !== "undefined") {
 }
 
 /**
- * Sets up Lenis smooth scroll and syncs it with GSAP's ticker.
- * Pauses Lenis during native scrollbar thumb dragging to eliminate
- * any tug-of-war desync or visual section shaking.
+ * Sets up Lenis smooth scroll for desktop mouse devices and syncs it with GSAP.
+ * On mobile/touch devices, Lenis is bypassed so native 60fps momentum touch scroll
+ * handles the page with zero shaking, jitter, or layout desync.
  */
 export function useLenis() {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    // Disable Lenis smooth-scroll on mobile/touch devices to eliminate touch scroll jitter
+    const isMobileTouch =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024);
+
+    if (isMobileTouch) return;
+
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t: number) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
       wheelMultiplier: 1,
-      touchMultiplier: 1,
+      touchMultiplier: 0,
     });
     lenisRef.current = lenis;
 
@@ -58,32 +65,22 @@ export function useLenis() {
       if (isDraggingScrollbar) {
         isDraggingScrollbar = false;
         if (lenisRef.current) {
-          lenisRef.current.scrollTo(window.scrollY, { immediate: true });
           lenisRef.current.start();
         }
       }
     }
 
-    function onScroll() {
-      if (isDraggingScrollbar) {
-        ScrollTrigger.update();
-      }
-    }
-
-    window.addEventListener("pointerdown", onPointerDown, { capture: true, passive: true });
-    window.addEventListener("mousedown", onPointerDown, { capture: true, passive: true });
-    window.addEventListener("pointerup", onPointerUp, { capture: true, passive: true });
-    window.addEventListener("mouseup", onPointerUp, { capture: true, passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointerup", onPointerUp);
 
     return () => {
-      window.removeEventListener("pointerdown", onPointerDown, { capture: true });
-      window.removeEventListener("mousedown", onPointerDown, { capture: true });
-      window.removeEventListener("pointerup", onPointerUp, { capture: true });
-      window.removeEventListener("mouseup", onPointerUp, { capture: true });
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
       gsap.ticker.remove(raf);
-      lenis.destroy();
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+      }
     };
   }, []);
 

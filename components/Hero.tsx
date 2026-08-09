@@ -17,9 +17,19 @@ interface HeroProps {
   onReady?: () => void;
   onProgress?: (percent: number) => void;
   useCanvasSequence?: boolean;
+  leftTitle?: string;
+  rightTitle?: string;
+  subtitle?: string;
 }
 
-export default function Hero({ onReady, onProgress, useCanvasSequence = true }: HeroProps) {
+export default function Hero({
+  onReady,
+  onProgress,
+  useCanvasSequence = true,
+  leftTitle = "Crafting Luxury",
+  rightTitle = "Living Experiences",
+  subtitle = "Luxury Homes • Premium Interiors • Bespoke Design",
+}: HeroProps) {
   const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -197,7 +207,7 @@ export default function Hero({ onReady, onProgress, useCanvasSequence = true }: 
 
     let roTimer: ReturnType<typeof setTimeout>;
     const ro = new ResizeObserver(() => {
-      if (isScrolling) return;
+      if (isScrolling || isMobile) return;
       clearTimeout(roTimer);
       roTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
     });
@@ -215,7 +225,7 @@ export default function Hero({ onReady, onProgress, useCanvasSequence = true }: 
       window.removeEventListener("load", handleResize);
       ro.disconnect();
     };
-  }, [activeCanvasMode, mounted]);
+  }, [activeCanvasMode, mounted, isMobile]);
 
   // GSAP ScrollTrigger setup for Canvas Image Scrub
   useLayoutEffect(() => {
@@ -235,10 +245,11 @@ export default function Hero({ onReady, onProgress, useCanvasSequence = true }: 
         end: () => `+=${window.innerHeight * getScrollHeightMultiplier()}`,
         pin: true,
         pinSpacing: true,
-        pinType: isMobile ? "fixed" : "transform",
-        scrub: true,
+        pinType: "fixed",
+        scrub: 0.2,
         anticipatePin: 1,
-        invalidateOnRefresh: true,
+        fastScrollEnd: true,
+        invalidateOnRefresh: false,
         onUpdate: (self) => {
           const progress = self.progress;
 
@@ -327,18 +338,18 @@ export default function Hero({ onReady, onProgress, useCanvasSequence = true }: 
         <h1 className="select-none font-display text-[8.5vw] xs:text-[8vw] font-light leading-[0.98] text-white sm:text-[8vw] lg:text-[6.2vw] max-w-full">
           <span className="block overflow-hidden max-w-full">
             <span ref={leftTextRef} className="inline-block max-w-full">
-              Crafting Luxury
+              {leftTitle}
             </span>
           </span>
           <span className="block overflow-hidden max-w-full">
             <span ref={rightTextRef} className="inline-block italic max-w-full">
-              Living Experiences
+              {rightTitle}
             </span>
           </span>
         </h1>
 
         <p ref={subtitleRef} className="eyebrow mt-8 text-white/80 max-w-xs sm:max-w-none mx-auto leading-relaxed">
-          Luxury Homes &nbsp;•&nbsp; Premium Interiors &nbsp;•&nbsp; Bespoke Design
+          {subtitle}
         </p>
       </div>
 

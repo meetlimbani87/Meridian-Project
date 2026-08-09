@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
+import CleanConsole from "@/components/CleanConsole";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -49,7 +50,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${manrope.variable} overflow-x-hidden w-full`}>
-      <body className="font-body bg-charcoal text-charcoal w-full max-w-full overflow-x-hidden relative">{children}</body>
+      <body className="font-body bg-charcoal text-charcoal w-full max-w-full overflow-x-hidden relative">
+        <CleanConsole />
+        {children}
+      </body>
     </html>
   );
 }
