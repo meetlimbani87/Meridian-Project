@@ -13,7 +13,7 @@ const PROJECTS = [
     slug: "villa-solstice",
     title: "Villa Solstice",
     location: "St. Moritz, Switzerland",
-    category: "Alpine Thermal Architecture",
+    category: "Alpine Thermal",
     area: "1,420 m²",
     image: "/projects/villa-solstice/render/hero.jpg",
     description: "An iconic high-altitude thermal residence featuring cantilevered heated infinity pool, triple-glazed panoramic glass, and local granite stone.",
@@ -23,7 +23,7 @@ const PROJECTS = [
     slug: "casa-marbella",
     title: "Casa Marbella",
     location: "Costa del Sol, Spain",
-    category: "Mediterranean Horizon Estate",
+    category: "Mediterranean Villa",
     area: "1,850 m²",
     image: "/projects/casa-marbella/render/hero.jpg",
     description: "Contemporary beachfront villa integrating Portuguese limestone cladding, acoustic oak ceilings, and 12-meter floor-to-ceiling sliding glass.",
@@ -33,7 +33,7 @@ const PROJECTS = [
     slug: "the-olive-estate",
     title: "The Olive Estate",
     location: "Tuscany, Italy",
-    category: "Contemporary Hillside Sanctuary",
+    category: "Hillside Sanctuary",
     area: "1,600 m²",
     image: "/projects/the-olive-estate/render/hero.jpg",
     description: "Harmonious hillside estate surrounded by centuries-old olive groves, combining zero-carbon geothermal heating with minimalist travertine geometry.",
@@ -43,7 +43,7 @@ const PROJECTS = [
     slug: "villa-aurea",
     title: "Villa Aurea",
     location: "Marbella, Spain",
-    category: "Modern Cantilevered Estate",
+    category: "Cantilevered Estate",
     area: "2,100 m²",
     image: "/projects/villa-aurea/render/hero.jpg",
     description: "Dramatic multi-level cantilevered architecture with subterranean 6-car subterranean vault and biophilic courtyard garden.",
@@ -53,7 +53,7 @@ const PROJECTS = [
     slug: "botanical-pavilion",
     title: "Botanical Pavilion",
     location: "Majorca, Spain",
-    category: "Biophilic Courtyard Estate",
+    category: "Biophilic Pavilion",
     area: "1,250 m²",
     image: "/projects/botanical-pavilion/render/hero.jpg",
     description: "Indoor-outdoor botanical estate designed for stack-effect natural ventilation, sunken fire pit, and infinity water reflection features.",
@@ -63,7 +63,7 @@ const PROJECTS = [
     slug: "smart-sanctuary",
     title: "Smart Sanctuary",
     location: "Lake Como, Italy",
-    category: "Integrated Automation Residence",
+    category: "Automated Retreat",
     area: "1,980 m²",
     image: "/projects/smart-sanctuary/render/hero.jpg",
     description: "Subterranean automated luxury retreat with climate-controlled glass wine vault, private spa, and biometric security integration.",
@@ -102,7 +102,7 @@ export default function ProjectsPage() {
         </section>
 
         {/* Projects Cards Grid */}
-        <section className="mx-auto max-w-7xl px-6 lg:px-10 mb-20 sm:mb-28">
+        <section className="mx-auto max-w-7xl px-6 lg:px-10 mb-10 sm:mb-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
             {PROJECTS.map((project) => {
               const targetHref = `/projects/${project.slug}`;
@@ -125,13 +125,13 @@ export default function ProjectsPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
 
                       {/* Tag Badge */}
-                      <div className="absolute top-4 left-4 flex items-center gap-2">
-                        <span className="eyebrow text-[0.62rem] text-brass-light uppercase tracking-widest px-3 py-1 rounded-full bg-black/60 border border-brass-light/30 backdrop-blur-md">
+                      <div className="absolute top-3 left-3 flex items-center gap-1.5 max-w-[85%]">
+                        <span className="eyebrow text-[0.58rem] text-brass-light uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/70 border border-brass-light/30 backdrop-blur-md truncate">
                           {project.category}
                         </span>
                         {project.isTest && (
-                          <span className="eyebrow text-[0.62rem] text-white uppercase tracking-widest px-2.5 py-1 rounded-full bg-brass-light text-charcoal font-bold">
-                            Interactive Sequence
+                          <span className="hidden sm:inline-block eyebrow text-[0.55rem] text-white uppercase tracking-wider px-2 py-0.5 rounded-full bg-brass-light/20 border border-brass-light/40 text-brass-light backdrop-blur-md">
+                            Interactive
                           </span>
                         )}
                       </div>
@@ -172,7 +172,7 @@ export default function ProjectsPage() {
         <Divider label="Architectural Blueprint Inspection" />
 
         {/* Bottom CTA to Architecture Page */}
-        <section className="mx-auto max-w-7xl px-6 lg:px-10 mt-16 sm:mt-24">
+        <section className="mx-auto max-w-7xl px-6 lg:px-10 mt-8 sm:mt-12">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-2xl bg-gradient-to-r from-brass-dark/30 via-charcoal-light/60 to-charcoal-light/30 border border-brass-light/30 p-6 sm:p-8 backdrop-blur-lg">
             <div>
               <h3 className="font-display text-xl sm:text-2xl font-light text-white">Looking for Structural CAD Blueprints?</h3>
